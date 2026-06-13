@@ -1,3 +1,8 @@
+# ⚠️ LEGACY / ILLUSTRATIVE ONLY — NOT a valid performance backtest.
+# This script (a) determines each game's favorite/line from the ACTUAL final score
+# (lookahead), (b) bets against RANDOMLY generated odds, and (c) loads models trained
+# on the full dataset (in-sample). Its ROI is not meaningful and is kept for history.
+# For honest, leakage-free evaluation use `evaluate_temporal.py` and `backtest_temporal.py`.
 import pandas as pd
 import numpy as np
 from data_loading import load_and_clean_data, load_teams_data

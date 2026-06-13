@@ -137,15 +137,39 @@ The system will:
 
 ## 📊 Model Performance
 
-### Classification Model (Home Team Wins)
+Evaluated with a **leakage-free temporal holdout** — train on seasons before 2019,
+validate on 2019–2020, and test on **2021–2024 (1,139 unseen games)**. The regression
+scaler is fit on training data only. Run it yourself with `python evaluate_temporal.py`.
 
-- **Test Accuracy**: ~65.61%
-- **Training Accuracy**: ~67.09%
+### Classification (predict home-team win)
 
-### Regression Models (Score Prediction)
+| Metric | Value |
+|---|---|
+| **Test accuracy (2021–2024)** | **66.1%** |
+| Baseline: always pick home | 54.8% |
+| Baseline: pick the Vegas favorite | 67.0% |
+| Log-loss / Brier / ROC-AUC | 0.639 / 0.224 / 0.686 |
 
-- **Home Team**: RMSE: 10.05, MAE: 8.01
-- **Away Team**: RMSE: 9.51, MAE: 7.60
+The model beats the home-team baseline by ~11 points and sits at **parity with the Vegas
+favorite** — it has effectively learned the market (the closing line is one of its
+features) but does not beat it, which is the honest and expected result for efficient
+NFL markets.
+
+### Regression (score prediction, 2021–2024 holdout)
+
+- **Home**: RMSE 9.48, MAE 7.54
+- **Away**: RMSE 9.02, MAE 7.18
+
+### Does it beat the spread?
+
+A leakage-free against-the-spread backtest (`backtest_temporal.py`, real closing spreads,
+-110 odds) returns a **49.4% ATS win rate (−5.78% ROI)** on 2021–2024 — below the 52.4%
+break-even. Honest takeaway: the model matches the market but does not beat the line.
+
+> **Note:** the earlier random-split figure (~65.6%) and the legacy `backtest.py` are kept
+> for history only. `backtest.py` sets each game's line from the *actual final score* and
+> bets against *random* odds, so its ROI is not meaningful — use `evaluate_temporal.py`
+> and `backtest_temporal.py` instead.
 
 ## 🔧 Features Created
 
